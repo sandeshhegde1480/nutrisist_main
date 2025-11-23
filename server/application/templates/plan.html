@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page | Your Daily Diet</title>
+    <!-- Template Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Define consistent variables */
+        :root {
+            --primary: #4CAF50;
+            --secondary-dark: #388E3C;
+            --bg-light: #f7f9fc;
+            --text-dark: #333;
+            --white: #fff;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --transition: 0.3s ease-in-out;
+        }
+
+        /* General Styling */
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            /* REMOVED background-color: var(--bg-light); to allow the fixed background image to be visible */
+            color: var(--text-dark);
+        }
+
+        /* --- Template Header Styling --- */
+        .top-bar {
+            background-color: var(--primary);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--white);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            width: 100%; /* Ensure it spans full width */
+            z-index: 10; /* Keep header above background */
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .main-nav, .profile-nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .main-nav ul, .profile-nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 20px;
+        }
+
+        .top-bar a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 17px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            transition: background-color var(--transition);
+        }
+
+        .top-bar a:hover {
+            background-color: var(--secondary-dark);
+        }
+
+        /* --- Template Footer Styling --- */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            width: 100%;
+            margin-top: auto; /* Pushes footer to the bottom */
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 10; /* Keep footer above background */
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 15px;
+            padding: 5px 0;
+        }
+
+        /* --- Background Styling (FIXED POSITION) --- */
+        .background {
+            position: fixed; /* Locked to the viewport */
+            top: 0;
+            left: 0;
+            width: 100vw; /* Full viewport width */
+            height: 100vh; /* Full viewport height */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1; /* Place behind all content */
+            opacity: 0.3;
+            transition: background-image 0.5s ease-in-out;
+        }
+
+        /* --- Content Area Specific Styling --- */
+        .content-container {
+            flex: 1;
+            position: relative;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-bottom: 20px; /* space before footer */
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            z-index: 1;
+            background-color: var(--white);
+            padding: 10px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .tab-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            margin: 0 5px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: var(--radius);
+            transition: all var(--transition);
+        }
+
+        .tab-button:hover:not(.active) {
+            background: #66BB6A;
+            transform: translateY(-2px);
+        }
+
+        .tab-button.active {
+            background: #98568D; /* Use a distinct highlight color for active tab */
+            box-shadow: 0 4px 10px rgba(152, 86, 141, 0.3);
+        }
+
+        /* Tab Content: Outer box styling removed for transparent background */
+        .tab-content {
+            display: none;
+            padding: 30px;
+            background-color: transparent; /* Removed background box */
+            margin: 30px auto;
+            width: 90%;
+            max-width: 1200px;
+            box-shadow: none; /* Removed shadow */
+            border-radius: 0; /* Removed radius */
+            text-align: center;
+            z-index: 1;
+            animation: slideIn 0.5s forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h2 {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .tab-content h3 {
+            /* Modified to be full-width inside partitions */
+            color: var(--secondary-dark);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 22px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 5px;
+            text-align: center;
+            display: block; /* Ensure it takes full partition width */
+        }
+
+        /* Recipe Two-Column Layout */
+        .recipe-layout {
+            display: flex;
+            flex-wrap: wrap; /* Stacks columns on small screens */
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .ingredients-partition, .steps-partition {
+            flex: 1; /* Both take equal space */
+            min-width: 300px; /* Minimum width before wrapping */
+            background-color: var(--bg-light); /* Kept background on partitions for readability */
+            padding: 20px 15px;
+            border-radius: var(--radius);
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.05);
+            text-align: left;
+        }
+
+
+        /* Left-align ingredients and steps lists */
+        .tab-content ul {
+            text-align: left;
+            margin: 0;
+            max-width: 100%; /* Let the list fill the partition */
+            padding-left: 20px;
+        }
+
+        .tab-content ul li {
+            margin-bottom: 8px;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 600px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .main-nav ul, .profile-nav ul {
+                justify-content: center;
+            }
+            .tabs {
+                flex-wrap: wrap;
+            }
+            .tab-button {
+                padding: 10px 15px;
+                font-size: 16px;
+                flex-grow: 1;
+                margin: 5px;
+            }
+            .tab-content {
+                width: 95%;
+                padding: 20px;
+            }
+            /* Stacking partitions on mobile */
+            .ingredients-partition, .steps-partition {
+                 min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- TEMPLATE HEADER -->
+<div class="top-bar">
+    <div class="logo"><a href="{% url 'home' %}">Nutrisist</a></div>
+    <div style="display: flex; gap: 20px;">
+        <nav class="main-nav">
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'about-us' %}">About Us</a></li>
+                <li><a href="{% url 'contact-us' %}">Contact Us</a></li>
+            </ul>
+        </nav>
+        <nav class="profile-nav">
+            <ul>
+                <li><a href="{% url 'profile' %}">{{name}}</a></li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<!-- Background moved here and is fixed to the viewport -->
+<div class="background"></div>
+
+<!-- Content Area -->
+<div class="content-container">
+
+    <div class="tabs">
+        <button class="tab-button active" onclick="showTab('breakfast', event)">Breakfast</button>
+        <button class="tab-button" onclick="showTab('lunch', event)">Lunch</button>
+        <button class="tab-button" onclick="showTab('dinner', event)">Dinner</button>
+    </div>
+
+    <!-- Tab Content Sections -->
+    <div id="breakfast" class="tab-content active">
+        <h2>{{bf_name}}</h2>
+        <p>{{bf_des}}</p>
+
+        <div class="recipe-layout">
+            <div class="ingredients-partition">
+                <h3>Ingredients:</h3>
+                <ul>
+                    {% for i in bf_ing %}
+                    <li>{{i}}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="steps-partition">
+                <h3>Steps:</h3>
+                <ul>
+                    {% for i in bf_steps %}
+                    <li>{{i}}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="lunch" class="tab-content">
+        <h2>{{lunch_name}}</h2>
+        <p>{{lunch_des}}</p>
+
+        <div class="recipe-layout">
+            <div class="ingredients-partition">
+                <h3>Ingredients:</h3>
+                <ul>
+                    {% for i in lunch_ing %}
+                    <li>{{i}}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="steps-partition">
+                <h3>Steps:</h3>
+                <ul>
+                    {% for i in lunch_steps %}
+                    <li>{{i}}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="dinner" class="tab-content">
+        <h2>{{dinner_name}}</h2>
+        <p>{{dinner_des}}</p>
+
+        <div class="recipe-layout">
+            <div class="ingredients-partition">
+                <h3>Ingredients:</h3>
+                <ul>
+                    {% for i in dinner_ing %}
+                    <li>{{i}}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="steps-partition">
+                <h3>Steps:</h3>
+                <ul>
+                    {% for i in dinner_steps %}
+                    <li>{{i}}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TEMPLATE FOOTER -->
+<footer>
+    <!-- Corrected text to match 'Nutrisist' template -->
+    <p>&copy; 2024 Nutrisist. All rights reserved.</p>
+</footer>
+
+<script>
+    function showTab(tabId, event) {
+        // Hide all sections
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.remove('active');
+        });
+
+        // Remove active class from all buttons
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.classList.remove('active');
+        });
+
+        // Show selected section
+        document.getElementById(tabId).classList.add('active');
+
+        // Add active class to clicked button
+        event.target.classList.add('active');
+
+        // Change background image (using reliable URLs)
+        const bg = document.querySelector('.background');
+        if (tabId === 'breakfast') {
+            // Using the Freepik image provided by the user
+            bg.style.backgroundImage = "url('https://img.freepik.com/premium-photo/onion-rava-masala-dosa-is-south-indian-instant-breakfast-served-with-chutney-sambar-moody_198067-495056.jpg')";
+        } else if (tabId === 'lunch') {
+            // Using placeholder for lunch
+            bg.style.backgroundImage = "url('https://wallpapers.com/images/hd/classy-butter-chicken-platter-indian-food-s8a8b9aojk6kqoz0.jpg')";
+        } else if (tabId === 'dinner') {
+            // Using placeholder for dinner
+            bg.style.backgroundImage = "url('https://static.vecteezy.com/system/resources/previews/041/331/661/non_2x/ai-generated-a-still-life-with-butter-chicken-naan-and-biryani-as-a-north-indian-dinner-free-photo.jpg')";
+        }
+    }
+
+    // Set initial background to match the active 'breakfast' tab
+    document.querySelector('.background').style.backgroundImage = "url('https://img.freepik.com/premium-photo/onion-rava-masala-dosa-is-south-indian-instant-breakfast-served-with-chutney-sambar-moody_198067-495056.jpg')";
+</script>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.1/css/all.css" integrity="sha384-gfdkjb5BdAXd+lj+gudLWI+BXq4IuLW5IT+brZEZsLFm++aCMlF1V92rMkPaX4PP" crossorigin="anonymous">
+
+  <style>
+   html {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #4CAF50, #7abecc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .user_card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 400px;
+  height:auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* Center contents vertically */
+}
+
+
+    #form-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 26px;
+      color: #4CAF50;
+      margin-bottom: 20px;
+    }
+
+    .input-group-text {
+      background: #4CAF50 !important;
+      color: white !important;
+      border: none !important;
+      border-radius: 0.25rem 0 0 0.25rem !important;
+    }
+
+    .form-control:focus {
+      box-shadow: none !important;
+      border-color: #4CAF50;
+    }
+
+    .login_btn {
+      background: #4CAF50 !important;
+      border: none !important;
+      color: white !important;
+      font-weight: 600;
+      width: 100%;
+    }
+
+    .login_btn:hover {
+      background: #43a047 !important;
+    }
+
+    .login_container {
+      padding: 0 2rem;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .links a {
+      color: #4CAF50;
+      font-weight: 600;
+    }
+
+    #error-message {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: red;
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container h-100">
+    <div class="d-flex justify-content-center h-100">
+      <div class="user_card">
+        <div class="d-flex justify-content-center">
+          <h3 id="form-title">REGISTER ACCOUNT</h3>
+        </div>
+        <div class="d-flex justify-content-center form_container">
+          <form method="POST" action="">
+            {% csrf_token %}
+            <div class="input-group mb-3">
+              <div class="input-group-append">
+                <span class="input-group-text"><i class="fas fa-user"></i></span>
+              </div>
+              {{form.username}}
+            </div>
+            <div class="input-group mb-2">
+              <div class="input-group-append">
+                <span class="input-group-text"><i class="fas fa-envelope-square"></i></span>
+              </div>
+              {{form.email}}
+            </div>
+            <div class="input-group mb-2">
+              <div class="input-group-append">
+                <span class="input-group-text"><i class="fas fa-key"></i></span>
+              </div>
+              {{form.password1}}
+            </div>
+            <div class="input-group mb-2">
+              <div class="input-group-append">
+                <span class="input-group-text"><i class="fas fa-key"></i></span>
+              </div>
+              {{form.password2}}
+            </div>
+
+            <div class="d-flex justify-content-center mt-3 login_container">
+              <input class="btn login_btn" type="submit" value="Register Account">
+            </div>
+          </form>
+        </div>
+
+        <div id="error-message">
+          {{form.errors}}
+        </div>
+
+        <div class="mt-4">
+          <div class="d-flex justify-content-center links">
+            Already have an account? <a href="{% url 'login' %}" class="ml-2">Login</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set placeholders and apply form-control class
+    var form_fields = document.getElementsByTagName('input')
+    form_fields[1].placeholder = 'Username..';
+    form_fields[2].placeholder = 'Email..';
+    form_fields[3].placeholder = 'Enter password...';
+    form_fields[4].placeholder = 'Re-enter Password...';
+
+    for (var field in form_fields) {
+      form_fields[field].className += ' form-control'
+    }
+  </script>
+</body>
+</html>

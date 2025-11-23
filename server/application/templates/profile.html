@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar .logo a {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .top-bar nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .top-bar nav a {
+            font-size: 18px;
+            color: #4CAF50;
+            text-decoration: none;
+            white-space: nowrap;
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .top-bar nav a:hover {
+            text-decoration: none;
+            background-color: #e8f5e9;
+        }
+
+        .main-content {
+            padding: 120px 20px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 50px;
+            box-sizing: border-box;
+            flex-wrap: wrap;
+        }
+
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            border: 5px solid #fff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .profile-actions button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .edit-button {
+            background-color: #98568D;
+        }
+
+        .delete-button {
+            background-color: #f44336;
+        }
+
+        .edit-button:hover {
+            background-color: #800080;
+            transform: scale(1.05);
+        }
+
+        .delete-button:hover {
+            background-color: #d32f2f;
+            transform: scale(1.05);
+        }
+
+        .profile-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .profile-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            min-height: 220px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-field {
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .profile-field span {
+            font-weight: normal;
+            color: #666;
+        }
+
+        .info-icon {
+            margin-left: 8px;
+            cursor: help;
+            font-size: 16px;
+            color: #555;
+        }
+
+        .edit-bmr-btn {
+            font-size: 14px;
+            color: #2196F3;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding-left: 5px;
+        }
+
+        .edit-bmr-btn:hover {
+            color: #0b7dda;
+        }
+
+        @media (max-width: 768px) {
+            .profile-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .placeholder-text {
+            font-size: 16px;
+            color: #888;
+            text-align: center;
+            padding: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+            color: #4CAF50;
+            font-size: 14px;
+        }
+
+        .left-bottom-image {
+            margin-top: 20px;
+            width: 100px;
+            height: auto;
+        }
+
+        .left-bottom-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        .connect-google-fit-on {
+            font-size: 16px;
+            color: #4CAF50;
+            margin-bottom: -10px;
+
+        }
+                .google-fit-img{
+            width:25%;
+        }
+        .connect-google-fit-button{
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            background-color: #339933;
+            color:white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .connect-google-fit-button:hover {
+            background-color: green;
+            transform: scale(1.05);
+        }
+        .report a{
+        color: #4CAF50;
+        font-family: 'Poppins', sans-serif;
+        font-size: 16px;
+        font-family: 'Poppins', sans-serif;
+        padding:22px;
+        margin-top: -25px;
+        text-decoration: none;
+        }
+        .warning{
+        font-size:12px;
+        color:red;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="logo"><a href="{% url 'home' %}">Nutrisist</a></div>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="#" onclick="confirmLogout()">Logout</a>
+    </nav>
+</div>
+
+<div class="main-content">
+    <div class="left-panel">
+        <div class="profile-photo">
+            <img src="{{img}}" alt="Profile Photo">
+        </div>
+
+        {% if google_fit == 1 %}
+        <p class="connect-google-fit-on">Connected with </p>
+        <img class = "google-fit-img" src = "https://lh3.googleusercontent.com/ir2-W48gf2uIorNfXw4UDmK1mbq0g79vqe-3JVz9urSlhKQjBT58o57ENqtZ71MovujW10qrVe-mhpiic_Dsrg=w320">
+        {% else %}
+        <a href = "{% url 'google_fit_auth' %}" >
+            <button class = "connect-google-fit-button">Connect with Google Fit</button>
+        </a>
+        {% endif %}
+
+        <div class="left-bottom-image">
+            <a href = "{% url 'reports' %}">
+            <img src="https://cdn-icons-gif.flaticon.com/10690/10690747.gif" />
+            </a>
+            <p class="report"><a href = "{% url 'reports' %}">Reports </a></p>
+        </div>
+
+        <div class="profile-actions">
+            <a href="{% url 'edit-profile' %}">
+                <button class="edit-button">Edit Profile</button>
+            </a>
+            {% if survey_status == 0 %}
+            <a href="{% url 'complete-profile' %}">
+                <button class="edit-button">Complete Profile</button>
+            </a>
+            {% endif %}
+            <a href="#" onclick="confirmDelete()">
+                <button class="delete-button">Delete Account</button>
+            </a>
+        </div>
+
+    </div>
+
+    <div class="profile-info">
+        <div class="profile-box">
+            <div class="profile-field">Name: <span>{{name}}</span></div>
+            <div class="profile-field">DOB: <span>{{dob}}</span></div>
+            <div class="profile-field">Gender: <span>{{gender}}</span></div>
+            <div class="profile-field">Age: <span>{{age}}</span></div>
+            <div class="profile-field">Place: <span>{{place}}</span>
+                {% if hour > 6 and hour < 18 %}
+                <span class="info-icon" title="{{temperature}} ° Celsius">☀️</span>
+                {% else %}
+                <span class="info-icon" title="{{temperature}} ° Celsius">🌙</span>
+                {%endif%}
+            </div>
+        </div>
+        <div class="profile-box">
+            <div class="profile-field">Height: <span>{{height}} cm</span></div>
+            <div class="profile-field">Weight: <span>{{weight}} Kg</span></div>
+            <div class="profile-field">BMI: <span>{{bmi}} kg/sq.m</span></div>
+            <div class="profile-field" id="status">BMI Status: <span id="number">{{bmi_status}}</span></div>
+            <div class="profile-field">
+                BMR (calc.): <span>{{bmr}} cal/day</span>
+                <button class="edit-bmr-btn">Edit BMR</button>
+                <span class="info-icon" title="Click to enter the value calculated through lab procedures">ℹ️</span>
+            </div>
+            <div class="profile-field">Stride length (calc.): <span>{{stride}} mt</span></div>
+            <p class = "warning">*The values are mathematically calculated and ideal for your physique and could be different from the values recorded from the gadgets or lab techniques</p>
+        </div>
+        <div class="profile-box">
+            <div class="profile-field">Food Type: <span>{{food_type}}</span></div>
+            <div class="profile-field">Region: <span>{{region}}</span></div>
+            <div class="profile-field">Diet Start Date: <span>{{start_date}}</span></div>
+        </div>
+        <div class="profile-box">
+            <div class="profile-field">Final Weight: <span>{{target_weight}} Kg</span></div>
+            <div class="profile-field">Work : <span>{{work}}</span></div>
+            <div class="profile-field">Work Intensity: <span>{{intensity}}</span></div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2024 Nutrisist. All rights reserved.</p>
+</footer>
+
+<script>
+    // Confirm Logout
+    function confirmLogout() {
+        let result = confirm("Are you sure you want to logout?");
+        if (result) {
+            window.location.href = "{% url 'logout' %}";
+        }
+    }
+
+    // Confirm Delete Account
+    function confirmDelete() {
+        let result = confirm("Are you sure you want to delete your account? This action cannot be undone.");
+        if (result) {
+            window.location.href = "{% url 'delete-account' %}";
+        }
+    }
+
+    // BMI Color Update Logic
+    let value = parseFloat("{{ bmi }}");
+    let label2 = document.getElementById("status");
+    let label = document.getElementById("number");
+
+    if (value < 18.5) {
+        label2.style.color = "darkblue";
+        label.style.color = "darkblue";
+    } else if (value >= 18.5 && value <= 24.9) {
+        label2.style.color = "green";
+        label.style.color = "green";
+    } else if (value > 24.9 && value <= 29.9) {
+        label2.style.color = "orange";
+        label.style.color = "orange";
+    } else if (value > 29.9 && value <= 39.9) {
+        label2.style.color = "darkorange";
+        label.style.color = "darkorange";
+    } else {
+        label2.style.color = "red";
+        label.style.color = "red";
+    }
+</script>
+
+</body>
+</html>

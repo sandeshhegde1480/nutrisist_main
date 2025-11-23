@@ -1,0 +1,112 @@
+id,Main Food,Type,Region,Calories(Main Food)/100 gm,Side Dish,Side Dish Type,Calories(Side Dish)/100 gm,Total Calories/100 gm
+1,Chicken Biryani,Non-Vegetarian,North,150,Raita,Vegetarian,50,200
+2,Chicken Biryani,Non-Vegetarian,North,150,Mixed Veg Curry,Vegetarian,100,250
+3,Chicken Biryani,Non-Vegetarian,North,150,Dal Tadka,Vegetarian,80,230
+4,Chicken Curry,Non-Vegetarian,North,180,Jeera Rice,Vegetarian,110,290
+5,Chicken Curry,Non-Vegetarian,North,180,Cucumber Salad,Vegetarian,20,200
+6,Paneer Butter Masala,Vegetarian,North,200,Naan,Vegetarian,100,300
+7,Paneer Butter Masala,Vegetarian,North,200,Rice,Vegetarian,130,330
+8,Palak Paneer,Vegetarian,North,150,Chapati,Vegetarian,80,230
+9,Palak Paneer,Vegetarian,North,150,Dal Fry,Vegetarian,90,240
+10,Dal Makhani,Vegetarian,North,180,Rice,Vegetarian,130,310
+11,Dal Makhani,Vegetarian,North,180,Naan,Vegetarian,100,280
+12,Chole Bhature,Vegetarian,North,220,Cucumber Raita,Vegetarian,50,270
+13,Chole Bhature,Vegetarian,North,220,Mixed Vegetable Curry,Vegetarian,100,320
+14,Mutton Curry,Non-Vegetarian,North,250,Jeera Rice,Vegetarian,110,360
+15,Mutton Curry,Non-Vegetarian,North,250,Raita,Vegetarian,50,300
+16,Fish Curry,Non-Vegetarian,South,200,Rice,Vegetarian,130,330
+17,Fish Curry,Non-Vegetarian,South,200,Vegetable Kootu,Vegetarian,90,290
+18,Idli Sambar,Vegetarian,South,130,Coconut Chutney,Vegetarian,60,190
+19,Idli Sambar,Vegetarian,South,130,Tomato Chutney,Vegetarian,50,180
+20,Dosa with Sambar,Vegetarian,South,150,Coconut Chutney,Vegetarian,60,210
+21,Dosa with Sambar,Vegetarian,South,150,Onion Chutney,Vegetarian,50,200
+22,Vegetable Pulao,Vegetarian,North,170,Raita,Vegetarian,50,220
+23,Vegetable Pulao,Vegetarian,North,170,Cucumber Salad,Vegetarian,20,190
+24,Kadai Paneer,Vegetarian,North,200,Naan,Vegetarian,100,300
+25,Kadai Paneer,Vegetarian,North,200,Jeera Rice,Vegetarian,110,310
+26,Butter Chicken,Non-Vegetarian,North,220,Naan,Vegetarian,100,320
+27,Butter Chicken,Non-Vegetarian,North,220,Rice,Vegetarian,130,350
+28,Lamb Rogan Josh,Non-Vegetarian,North,240,Jeera Rice,Vegetarian,110,350
+29,Lamb Rogan Josh,Non-Vegetarian,North,240,Raita,Vegetarian,50,290
+30,Prawn Curry,Non-Vegetarian,South,180,Rice,Vegetarian,130,310
+31,Prawn Curry,Non-Vegetarian,South,180,Mixed Vegetable Curry,Vegetarian,90,270
+32,Masala Dosa,Vegetarian,South,150,Coconut Chutney,Vegetarian,60,210
+33,Masala Dosa,Vegetarian,South,150,Tomato Chutney,Vegetarian,50,200
+34,Khichdi,Vegetarian,North,160,Cucumber Raita,Vegetarian,50,210
+35,Khichdi,Vegetarian,North,160,Mixed Vegetable Curry,Vegetarian,100,260
+36,Egg Curry,Non-Vegetarian,North,190,Rice,Vegetarian,130,320
+37,Egg Curry,Non-Vegetarian,North,190,Jeera Rice,Vegetarian,110,300
+38,Rajma Chawal,Vegetarian,North,180,Cucumber Raita,Vegetarian,50,230
+39,Rajma Chawal,Vegetarian,North,180,Mixed Vegetable Curry,Vegetarian,100,280
+40,Bhindi Masala,Vegetarian,North,150,Chapati,Vegetarian,80,230
+41,Bhindi Masala,Vegetarian,North,150,Dal Fry,Vegetarian,90,240
+42,Chicken Tikka,Non-Vegetarian,North,200,Naan,Vegetarian,100,300
+43,Chicken Tikka,Non-Vegetarian,North,200,Rice,Vegetarian,130,330
+44,Methi Thepla,Vegetarian,North,170,Cucumber Raita,Vegetarian,50,220
+45,Methi Thepla,Vegetarian,North,170,Mixed Vegetable Curry,Vegetarian,100,270
+46,Daal Chawal,Vegetarian,North,180,Cucumber Raita,Vegetarian,50,230
+47,Daal Chawal,Vegetarian,North,180,Mixed Vegetable Curry,Vegetarian,100,280
+48,Fish Fry,Non-Vegetarian,South,200,Rice,Vegetarian,130,330
+49,Fish Fry,Non-Vegetarian,South,200,Vegetable Kootu,Vegetarian,90,290
+50,Kori Rotti,Non-Vegetarian,South,220,Cucumber Salad,Vegetarian,20,240
+51,Kori Rotti,Non-Vegetarian,South,220,Mixed Vegetable Curry,Vegetarian,90,310
+52,Mutton Korma,Non-Vegetarian,North,230,Naan,Vegetarian,100,330
+53,Mutton Korma,Non-Vegetarian,North,230,Jeera Rice,Vegetarian,110,340
+54,Paneer Tikka,Vegetarian,North,180,Naan,Vegetarian,100,280
+55,Paneer Tikka,Vegetarian,North,180,Rice,Vegetarian,130,310
+56,Veg Biryani,Vegetarian,North,150,Raita,Vegetarian,50,200
+57,Veg Biryani,Vegetarian,North,150,Mixed Veg Curry,Vegetarian,100,250
+58,Aloo Gobi,Vegetarian,North,130,Chapati,Vegetarian,80,210
+59,Aloo Gobi,Vegetarian,North,130,Dal Fry,Vegetarian,90,220
+60,Egg Bhurji,Non-Vegetarian,North,180,Chapati,Vegetarian,80,260
+61,Egg Bhurji,Non-Vegetarian,North,180,Rice,Vegetarian,130,310
+62,Pulao with Raita,Vegetarian,North,170,Raita,Vegetarian,50,220
+63,Pulao with Raita,Vegetarian,North,170,Mixed Vegetable Curry,Vegetarian,100,270
+64,Chicken Korma,Non-Vegetarian,North,220,Jeera Rice,Vegetarian,110,330
+65,Chicken Korma,Non-Vegetarian,North,220,Raita,Vegetarian,50,270
+66,Aloo Paratha,Vegetarian,North,200,Cucumber Raita,Vegetarian,50,250
+67,Aloo Paratha,Vegetarian,North,200,Mixed Vegetable Curry,Vegetarian,100,300
+68,Prawn Masala,Non-Vegetarian,South,220,Rice,Vegetarian,130,350
+69,Prawn Masala,Non-Vegetarian,South,220,Vegetable Kootu,Vegetarian,90,310
+70,Methi Thepla,Vegetarian,North,170,Mixed Vegetable Curry,Vegetarian,100,270
+71,Methi Thepla,Vegetarian,North,170,Cucumber Raita,Vegetarian,50,220
+72,Kadai Chicken,Non-Vegetarian,North,200,Naan,Vegetarian,100,300
+73,Kadai Chicken,Non-Vegetarian,North,200,Jeera Rice,Vegetarian,110,310
+74,Dal Tadka,Vegetarian,North,180,Jeera Rice,Vegetarian,110,290
+75,Dal Tadka,Vegetarian,North,180,Cucumber Raita,Vegetarian,50,230
+76,Chana Pulao,Vegetarian,North,160,Raita,Vegetarian,50,210
+77,Chana Pulao,Vegetarian,North,160,Mixed Vegetable Curry,Vegetarian,100,260
+78,Malai Kofta,Vegetarian,North,220,Naan,Vegetarian,100,320
+79,Malai Kofta,Vegetarian,North,220,Jeera Rice,Vegetarian,110,330
+80,Fish Fry,Non-Vegetarian,South,200,Cucumber Salad,Vegetarian,20,220
+81,Fish Fry,Non-Vegetarian,South,200,Vegetable Kootu,Vegetarian,90,290
+82,Veg Kofta Curry,Vegetarian,North,200,Naan,Vegetarian,100,300
+83,Veg Kofta Curry,Vegetarian,North,200,Jeera Rice,Vegetarian,110,310
+84,Mutton Biryani,Non-Vegetarian,North,220,Raita,Vegetarian,50,270
+85,Mutton Biryani,Non-Vegetarian,North,220,Mixed Vegetable Curry,Vegetarian,100,320
+86,Paneer Tikka Masala,Vegetarian,North,220,Naan,Vegetarian,100,320
+87,Paneer Tikka Masala,Vegetarian,North,220,Rice,Vegetarian,130,350
+88,Kori Curry,Non-Vegetarian,South,240,Rice,Vegetarian,130,370
+89,Kori Curry,Non-Vegetarian,South,240,Mixed Vegetable Curry,Vegetarian,90,330
+90,Chole Pulao,Vegetarian,North,160,Cucumber Raita,Vegetarian,50,210
+91,Chole Pulao,Vegetarian,North,160,Mixed Vegetable Curry,Vegetarian,100,260
+92,Mutton Seekh Kebab,Non-Vegetarian,North,210,Naan,Vegetarian,100,310
+93,Mutton Seekh Kebab,Non-Vegetarian,North,210,Jeera Rice,Vegetarian,110,320
+94,Veg Hakka Noodles,Vegetarian,North,180,Spring Rolls,Vegetarian,150,330
+95,Veg Hakka Noodles,Vegetarian,North,180,Manchurian,Vegetarian,200,380
+96,Fish Curry,Non-Vegetarian,South,180,Rice,Vegetarian,130,310
+97,Fish Curry,Non-Vegetarian,South,180,Mixed Vegetable Curry,Vegetarian,90,270
+98,Mutton Keema,Non-Vegetarian,North,200,Naan,Vegetarian,100,300
+99,Mutton Keema,Non-Vegetarian,North,200,Jeera Rice,Vegetarian,110,310
+100,Veg Pulao,Vegetarian,North,170,Cucumber Raita,Vegetarian,50,220
+101,Veg Pulao,Vegetarian,North,170,Mixed Vegetable Curry,Vegetarian,100,270
+102,Tandoori Chicken,Non-Vegetarian,North,180,Naan,Vegetarian,100,280
+103,Tandoori Chicken,Non-Vegetarian,North,180,Jeera Rice,Vegetarian,110,290
+104,Rajma Rice,Vegetarian,North,200,Cucumber Raita,Vegetarian,50,250
+105,Rajma Rice,Vegetarian,North,200,Mixed Vegetable Curry,Vegetarian,100,300
+106,Kadai Prawns,Non-Vegetarian,South,220,Rice,Vegetarian,130,350
+107,Kadai Prawns,Non-Vegetarian,South,220,Vegetable Kootu,Vegetarian,90,310
+108,Vegetable Biryani,Vegetarian,North,160,Raita,Vegetarian,50,210
+109,Vegetable Biryani,Vegetarian,North,160,Mixed Vegetable Curry,Vegetarian,100,260
+110,Keema Pav,Non-Vegetarian,North,200,Cucumber Salad,Vegetarian,20,220
+111,Keema Pav,Non-Vegetarian,North,200,Mixed Vegetable Curry,Vegetarian,90,290

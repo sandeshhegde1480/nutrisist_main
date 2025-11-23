@@ -1,0 +1,91 @@
+id,Main Food,Type,Region,Calories(Main Food)/100 gm,Side Dish,Side Dish Type,Calories(Side Dish)/100 gm,Total Calories/100 gm
+1,Masala Dosa,Vegetarian,South,150,Coconut Chutney,Vegetarian,60,210
+2,Masala Dosa,Vegetarian,South,150,Tomato Chutney,Vegetarian,50,200
+3,Idli,Vegetarian,South,130,Sambar,Vegetarian,70,200
+4,Idli,Vegetarian,South,130,Coconut Chutney,Vegetarian,60,190
+5,Pongal,Vegetarian,South,140,Coconut Chutney,Vegetarian,60,200
+6,Pongal,Vegetarian,South,140,Sambar,Vegetarian,70,210
+7,Upma,Vegetarian,South,150,Cucumber Raita,Vegetarian,50,200
+8,Upma,Vegetarian,South,150,Tomato Chutney,Vegetarian,50,200
+9,Aloo Paratha,Vegetarian,North,200,Cucumber Raita,Vegetarian,50,250
+10,Aloo Paratha,Vegetarian,North,200,Yogurt,Vegetarian,60,260
+11,Chole Bhature,Vegetarian,North,220,Cucumber Raita,Vegetarian,50,270
+12,Chole Bhature,Vegetarian,North,220,Mixed Vegetable Curry,Vegetarian,100,320
+13,Paratha with Curd,Vegetarian,North,200,Curd,Vegetarian,50,250
+14,Paratha with Curd,Vegetarian,North,200,Pickle,Vegetarian,30,230
+15,Dosa with Sambar,Vegetarian,South,150,Sambar,Vegetarian,70,220
+16,Dosa with Sambar,Vegetarian,South,150,Coconut Chutney,Vegetarian,60,210
+17,Puri with Aloo,Vegetarian,North,220,Cucumber Raita,Vegetarian,50,270
+18,Puri with Aloo,Vegetarian,North,220,Mixed Vegetable Curry,Vegetarian,100,320
+19,Poha,Vegetarian,North,150,Cucumber Raita,Vegetarian,50,200
+20,Poha,Vegetarian,North,150,Tomato Chutney,Vegetarian,50,200
+21,Methi Paratha,Vegetarian,North,170,Cucumber Raita,Vegetarian,50,220
+22,Methi Paratha,Vegetarian,North,170,Yogurt,Vegetarian,60,230
+23,Chappati with Curd,Vegetarian,North,150,Curd,Vegetarian,50,200
+24,Chappati with Curd,Vegetarian,North,150,Pickle,Vegetarian,30,180
+25,Dosa with Coconut Chutney,Vegetarian,South,150,Coconut Chutney,Vegetarian,60,210
+26,Dosa with Tomato Chutney,Vegetarian,South,150,Tomato Chutney,Vegetarian,50,200
+27,Veg Upma,Vegetarian,South,150,Cucumber Raita,Vegetarian,50,200
+28,Veg Upma,Vegetarian,South,150,Tomato Chutney,Vegetarian,50,200
+29,Veg Samosa,Vegetarian,North,200,Mint Chutney,Vegetarian,50,250
+30,Veg Samosa,Vegetarian,North,200,Tamarind Chutney,Vegetarian,50,250
+31,Egg Bhurji,Non-Vegetarian,North,180,Paratha,Vegetarian,200,380
+32,Egg Bhurji,Non-Vegetarian,North,180,Toast,Vegetarian,250,430
+33,Chicken Sausages,Non-Vegetarian,North,200,Toast,Vegetarian,250,450
+34,Chicken Sausages,Non-Vegetarian,North,200,Paratha,Vegetarian,200,400
+35,Masala Idli,Vegetarian,South,130,Sambar,Vegetarian,70,200
+36,Masala Idli,Vegetarian,South,130,Coconut Chutney,Vegetarian,60,190
+37,Egg Sandwich,Non-Vegetarian,North,250,Cucumber Raita,Vegetarian,50,300
+38,Egg Sandwich,Non-Vegetarian,North,250,Tomato Chutney,Vegetarian,50,300
+39,Chicken Tikka,Non-Vegetarian,North,200,Paratha,Vegetarian,200,400
+40,Chicken Tikka,Non-Vegetarian,North,200,Toast,Vegetarian,250,450
+41,Paneer Paratha,Vegetarian,North,200,Cucumber Raita,Vegetarian,50,250
+42,Paneer Paratha,Vegetarian,North,200,Yogurt,Vegetarian,60,260
+43,Veg Poha,Vegetarian,North,150,Cucumber Raita,Vegetarian,50,200
+44,Veg Poha,Vegetarian,North,150,Tomato Chutney,Vegetarian,50,200
+45,Cheese Paratha,Vegetarian,North,200,Cucumber Raita,Vegetarian,50,250
+46,Cheese Paratha,Vegetarian,North,200,Yogurt,Vegetarian,60,260
+47,Masala Chana,Vegetarian,North,180,Cucumber Raita,Vegetarian,50,230
+48,Masala Chana,Vegetarian,North,180,Mixed Vegetable Curry,Vegetarian,100,280
+49,Fish Cutlets,Non-Vegetarian,South,200,Coconut Chutney,Vegetarian,60,260
+50,Fish Cutlets,Non-Vegetarian,South,200,Tomato Chutney,Vegetarian,50,250
+51,Vegetable Sandwich,Vegetarian,North,200,Cucumber Raita,Vegetarian,50,250
+52,Vegetable Sandwich,Vegetarian,North,200,Tomato Chutney,Vegetarian,50,250
+53,Methi Thepla,Vegetarian,North,170,Cucumber Raita,Vegetarian,50,220
+54,Methi Thepla,Vegetarian,North,170,Yogurt,Vegetarian,60,230
+55,Egg Dosa,Non-Vegetarian,South,200,Coconut Chutney,Vegetarian,60,260
+56,Egg Dosa,Non-Vegetarian,South,200,Tomato Chutney,Vegetarian,50,250
+57,Veg Sandwich,Vegetarian,North,200,Mint Chutney,Vegetarian,50,250
+58,Veg Sandwich,Vegetarian,North,200,Tamarind Chutney,Vegetarian,50,250
+59,Chole Puri,Vegetarian,North,220,Cucumber Raita,Vegetarian,50,270
+60,Chole Puri,Vegetarian,North,220,Mixed Vegetable Curry,Vegetarian,100,320
+61,Veg Fritters,Vegetarian,North,180,Cucumber Raita,Vegetarian,50,230
+62,Veg Fritters,Vegetarian,North,180,Tomato Chutney,Vegetarian,50,230
+63,Egg Roll,Non-Vegetarian,North,250,Cucumber Raita,Vegetarian,50,300
+64,Egg Roll,Non-Vegetarian,North,250,Tomato Chutney,Vegetarian,50,300
+65,Mutton Kebab,Non-Vegetarian,North,220,Paratha,Vegetarian,200,420
+66,Mutton Kebab,Non-Vegetarian,North,220,Toast,Vegetarian,250,470
+67,Chana Chaat,Vegetarian,North,150,Yogurt,Vegetarian,60,210
+68,Chana Chaat,Vegetarian,North,150,Cucumber Raita,Vegetarian,50,200
+69,Dosa with Veg Curry,Vegetarian,South,150,Mixed Vegetable Curry,Vegetarian,100,250
+70,Dosa with Veg Curry,Vegetarian,South,150,Sambar,Vegetarian,70,220
+71,Oats Idli,Vegetarian,South,130,Sambar,Vegetarian,70,200
+72,Oats Idli,Vegetarian,South,130,Coconut Chutney,Vegetarian,60,190
+73,Chicken Kebab,Non-Vegetarian,North,200,Cucumber Raita,Vegetarian,50,250
+74,Chicken Kebab,Non-Vegetarian,North,200,Tomato Chutney,Vegetarian,50,250
+75,Veg Biryani,Vegetarian,South,200,Raita,Vegetarian,50,250
+76,Veg Biryani,Vegetarian,South,200,Coconut Chutney,Vegetarian,60,260
+77,Egg Bhurji with Toast,Non-Vegetarian,North,180,Toast,Vegetarian,250,430
+78,Egg Bhurji with Toast,Non-Vegetarian,North,180,Paratha,Vegetarian,200,380
+79,Veg Upma,Vegetarian,South,150,Cucumber Raita,Vegetarian,50,200
+80,Veg Upma,Vegetarian,South,150,Tomato Chutney,Vegetarian,50,200
+81,Egg Roll with Mint Chutney,Non-Vegetarian,North,250,Mint Chutney,Vegetarian,50,300
+82,Egg Roll with Mint Chutney,Non-Vegetarian,North,250,Cucumber Raita,Vegetarian,50,300
+83,Aloo Chaat,Vegetarian,North,180,Cucumber Raita,Vegetarian,50,230
+84,Aloo Chaat,Vegetarian,North,180,Yogurt,Vegetarian,60,240
+85,Veg Sandwich with Mint Chutney,Vegetarian,North,200,Mint Chutney,Vegetarian,50,250
+86,Veg Sandwich with Mint Chutney,Vegetarian,North,200,Cucumber Raita,Vegetarian,50,250
+87,Methi Paratha with Cucumber Raita,Vegetarian,North,170,Cucumber Raita,Vegetarian,50,220
+88,Methi Paratha with Cucumber Raita,Vegetarian,North,170,Yogurt,Vegetarian,60,230
+89,Veg Chole with Rice,Vegetarian,North,200,Cucumber Raita,Vegetarian,50,250
+90,Veg Chole with Rice,Vegetarian,North,200,Tomato Chutney,Vegetarian,50,250

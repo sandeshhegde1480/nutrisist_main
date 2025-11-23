@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrisist Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        /* --- Core Styles (Header/Footer/Body) --- */
+        body {
+            font-family: 'Roboto', 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            animation: fadeIn 1s ease-in;
+            background-color: #f7f9fc;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+            flex-wrap: wrap;
+            gap: 10px;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .top-bar .logo a {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .top-bar nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .top-bar nav a {
+            font-size: 18px;
+            color: #4CAF50;
+            text-decoration: none;
+            white-space: nowrap;
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .top-bar nav a:hover {
+            text-decoration: none;
+            background-color: #e8f5e9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            color: #4CAF50;
+            font-size: 14px;
+            box-sizing: border-box;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            background: #fff;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+
+        /* --- New Dashboard Layout (Combined Content) --- */
+
+        .dashboard-container {
+            padding: 100px 20px 80px;
+            display: flex;
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+
+        .goals-section {
+            flex: 1;
+            min-width: 300px;
+            max-width: 450px;
+        }
+
+        .plots-section {
+            flex: 3;
+            min-width: 450px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Goals Container Styles (From HTML 1) --- */
+
+        .goals-container {
+            width: 100%;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px 40px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .goals-container h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #4CAF50;
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 35px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 20px;
+        }
+
+        .goal-card {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .goal-icon {
+            font-size: 40px;
+            width: 60px;
+            text-align: center;
+            line-height: 1;
+        }
+
+        .goal-details {
+            flex-grow: 1;
+        }
+
+        .goal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+
+        .goal-progress-text {
+            font-size: 16px;
+            color: #555;
+            margin: 4px 0 8px;
+            font-weight: 500;
+        }
+
+        .goal-progress-text span {
+            color: #4CAF50;
+            font-weight: 700;
+        }
+
+        .progress-bar-outer {
+            width: 100%;
+            height: 14px;
+            background-color: #f0f0f0;
+            border-radius: 7px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .progress-bar-inner {
+            height: 100%;
+            background-color: #4CAF50;
+            border-radius: 7px;
+            transition: width 0.5s ease-out;
+            max-width: 100%;
+        }
+
+        .progress-bar-inner.calories {
+            background-color: #ff9800;
+        }
+
+        .goal-progress-text .calories-span {
+            color: #ff9800;
+        }
+
+        .progress-bar-inner.distance {
+            background-color: #2196F3;
+        }
+
+        .goal-progress-text .distance-span {
+            color: #2196F3;
+        }
+
+        .goal-card.completed .goal-title {
+            color: #388E3C;
+        }
+
+        .goal-card.completed .progress-bar-inner {
+            background-color: #66BB6A;
+        }
+
+        /* --- Google Fit Sync Styles (From HTML 1) --- */
+
+        .google-fit-sync {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .google-fit-button {
+            display: inline-block;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            background-color: #4CAF50;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+        }
+
+        .google-fit-button:hover {
+            background-color: #43a047;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .connect-google-fit-on {
+            font-size: 16px;
+            color: #555;
+            margin: 0 0 10px 0;
+            font-weight: 500;
+        }
+
+        /* --- Plot Styles (From HTML 2) --- */
+
+        .plot-item {
+            width: 100%;
+        }
+
+        .plots-section h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .plot-item .text {
+            font-size: 15px;
+            display: block;
+            padding-top: 10px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        /* === PLOT OVERFLOW FIX (RETAINED) === */
+        .plot-item > div {
+            width: 100% !important;
+        }
+
+        .plot-item .js-plotly-plot {
+            width: 100% !important;
+        }
+        /* =================================== */
+
+        /* Media Queries for Responsive Design */
+        @media (min-width: 900px) {
+            .plot-item {
+                width: calc(50% - 10px);
+            }
+            .plots-section .plot-item:nth-child(3) {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+                padding: 80px 15px 80px;
+            }
+
+            .goals-section, .plots-section {
+                min-width: 100%;
+                max-width: 100%;
+            }
+
+            .plots-section {
+                padding: 15px;
+                margin-top: 20px;
+            }
+
+            .goals-container {
+                padding: 20px 30px;
+            }
+
+            .plot-item {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="logo"><a href="{% url 'home' %}">Nutrisist</a></div>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'profile' %}">Profile</a>
+        <a href="{% url 'contact-us' %}">Contact</a>
+    </nav>
+</div>
+
+<div class="dashboard-container">
+    <div class="goals-section">
+        <div class="goals-container">
+            <h2>Today's Goals</h2>
+
+            {% with step_progress_value=current_steps|default:0 step_goal_value=step_goal|default:1 %}
+            <div class="goal-card {% if step_progress_value >= step_goal_value %}completed{% endif %}">
+                <div class="goal-icon">👟</div>
+                <div class="goal-details">
+                    <h3 class="goal-title">Steps</h3>
+                    <p class="goal-progress-text">
+                        <span id="steps-progress">{{ current_steps|default:"0" }}</span> / {{ step_goal|default:"10000" }}
+                    </p>
+                    <div class="progress-bar-outer">
+                        <div class="progress-bar-inner" style="width: {% widthratio step_progress_value step_goal_value 100 %}%;"></div>
+                    </div>
+                </div>
+            </div>
+            {% endwith %}
+
+            {% with distance_current=6.1 distance_goal=6.0 %}
+            <div class="goal-card {% if distance_current >= distance_goal %}completed{% endif %}">
+                <div class="goal-icon">🏃‍♂️</div>
+                <div class="goal-details">
+                    <h3 class="goal-title">Distance</h3>
+                    <p class="goal-progress-text">
+                        <span class="distance-span">{{ distance_current|floatformat:1 }}</span> / {{ distance_goal|floatformat:1 }} km
+                    </p>
+                    <div class="progress-bar-outer">
+                        <div class="progress-bar-inner distance" style="width: {% widthratio distance_current distance_goal 100 %}%;"></div>
+                    </div>
+                </div>
+            </div>
+            {% endwith %}
+
+            {% with calorie_current=80 calorie_goal=120 %}
+            <div class="goal-card {% if calorie_current >= calorie_goal %}completed{% endif %}">
+                <div class="goal-icon">🔥</div>
+                <div class="goal-details">
+                    <h3 class="goal-title">Calories Burned</h3>
+                    <p class="goal-progress-text">
+                        <span class="calories-span">{{ calorie_current }}</span> / {{ calorie_goal }}
+                    </p>
+                    <div class="progress-bar-outer">
+                        <div class="progress-bar-inner calories" style="width: {% widthratio calorie_current calorie_goal 100 %}%;"></div>
+                    </div>
+                </div>
+            </div>
+            {% endwith %}
+
+
+            <div class="google-fit-sync">
+                {% if google_fit == 1 %}
+                    <p class="connect-google-fit-on">Synced with Google fit </p>
+                {% else %}
+                    <a href="{% url 'google_fit_auth' %}" class="google-fit-button">
+                        Sync with Google Fit 🔁
+                    </a>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+
+    <div class="plots-section">
+        <div class="plot-item">
+            <h2>Calorie Plot</h2>
+            {{ calorie_plot|safe }}
+            <div class='text'>Average Calorie Consumption: {{average_calorie}} KCal/day 🔥</div>
+        </div>
+        <div class="plot-item">
+            <h2>Sleep Plot</h2>
+            {{ sleep_plot|safe }}
+            <div class='text'>Average Sleep: {{average_sleep}} minutes/day 😴</div>
+        </div>
+        <div class="plot-item">
+            <h2>Weight Plot</h2>
+            {{expected_weight|safe }}
+            <div class='text'>Required days: {{days}} ⏳</div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2024 Nutrisist. All rights reserved.</p>
+</footer>
+
+<script>
+    // Placeholder for any future JavaScript logic.
+</script>
+
+</body>
+</html>

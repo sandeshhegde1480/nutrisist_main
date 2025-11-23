@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Nutrisist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* --- Template Styles (Header and Footer) --- */
+    /* The core font and background animation from the 'About Us' page are kept */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        background-color: #ffffff;
+        color: #333;
+        line-height: 1.8;
+        scroll-behavior: smooth;
+        font-size: 18px;
+        position: relative;
+        z-index: 0;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('https://cdn.pixabay.com/animation/2023/10/20/03/38/03-38-03-793_512.gif');
+        background-size: cover;
+        background-position: center center;
+        background-attachment: fixed;
+        opacity: 0.1;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* Template Header Styling (from previous home page) */
+    .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        background-color: #4CAF50;
+        width: 100%;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        flex-wrap: wrap;
+        gap: 10px;
+        /* Kept it non-fixed to follow the flow of the About Us page,
+           but kept the styling */
+    }
+
+    .top-bar .logo a {
+        font-size: 28px; /* Slightly adjusted to match the home page template */
+        font-weight: bold;
+        color: white;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .top-bar nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .top-bar nav a {
+        font-size: 17px; /* Adjusted to match the home page template */
+        color:white;
+        text-decoration: none;
+        white-space: nowrap;
+        padding: 8px 10px;
+        border-radius: 6px;
+        transition: background-color 0.3s;
+    }
+
+    .top-bar nav a:hover {
+        background-color: #388e3c; /* Darker green on hover */
+    }
+
+    /* Template Footer Styling (from previous home page) */
+    footer {
+        background-color: #4CAF50; /* Primary theme color */
+        color: white; /* White text */
+        text-align: center;
+        padding: 10px 0; /* Minimal padding */
+        width: 100%;
+        /* Removed fixed positioning to let it flow at the bottom of content */
+        margin-top: 40px; /* Add margin to separate from content */
+        box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    footer p {
+        margin: 0;
+        font-size: 15px;
+        padding: 5px 0;
+    }
+
+    /* --- About Us Page Specific Styles (Kept) --- */
+
+    .hero {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 20px 70px;
+      text-align: center;
+      border-bottom-left-radius: 100px;
+      border-bottom-right-radius: 100px;
+    }
+
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin: 0;
+      animation: fadeInZoom 1s ease forwards;
+      opacity: 0;
+    }
+
+    /* NOTE: 'txt' is an invalid HTML tag. Changed to 'span' with a class. */
+    .hero .subtitle {
+      font-size: 1.4rem;
+      margin-top: 10px;
+      display: block; /* Make it behave like a line of text */
+      animation: fadeIn 1.2s ease forwards;
+      opacity: 0;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 40px auto 40px; /* Adjusted bottom margin, as footer is no longer fixed */
+      padding: 0 30px;
+      animation: fadeUp 0.8s ease;
+    }
+
+    h2 {
+      margin-top: 50px;
+      font-size: 1.8rem;
+      color: #4CAF50;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    ul li {
+      margin-bottom: 12px;
+    }
+
+    .highlight {
+      color:  #4CAF50;
+      font-weight: 600;
+    }
+
+    p {
+      text-align: justify;
+    }
+
+    /* Animations (Kept) */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInZoom {
+      0% {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="logo"><a href="{% url 'home' %}">Nutrisist</a></div>
+    <nav>
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'about-us' %}">About Us</a>
+      <a href="{% url 'contact-us' %}">Contact Us</a>
+    </nav>
+    <nav>
+        <ul>
+            <li><a href="{% url 'profile' %}">{{name}}</a></li>
+        </ul>
+    </nav>
+  </div>
+
+  <div class="hero">
+    <h1>About Nutrisist</h1>
+    <span class="subtitle">Your Personalized Wellness Companion</span>
+  </div>
+
+  <section>
+    <p><span class="highlight">Nutrisist</span> is your personalized wellness companion, designed to help you achieve your health and nutrition goals through intelligent insights and tailored guidance. Whether you're aiming for weight loss, muscle gain, or simply maintaining a healthy lifestyle, Nutrisist empowers you with data-driven recommendations that fit your unique needs.</p>
+    <h2>Our Mission</h2>
+    <p>At Nutrisist, our mission is to simplify healthy living. We combine technology, nutrition science, and user-friendly design to deliver a platform that doesn't just track your progress—but helps you improve it. We believe that the path to wellness should be <span class="highlight">personal, informed, and sustainable</span>.</p>
+    <h2>Combination of Healthy and Tasty</h2>
+    <p>At Nutrisist, we believe that healthy eating shouldn't come at the cost of flavor. Our smart diet recommendations are crafted to strike a balance between nutrition and taste—so every meal you eat supports your wellness goals without feeling like a compromise. From vibrant, nutrient-rich Indian dishes to global favorites with a nutritious twist, we help you make food choices that are both satisfying and sustainable</p>
+    <h2>What Nutrisist Offers</h2>
+    <ul>
+      <li><strong>Personalized Diet Planning</strong> based on your body metrics, lifestyle, and goals.</li>
+      <li><strong>Integration with Google Fit</strong> for real-time tracking of calories burned and sleep patterns.</li>
+      <li><strong>Intelligent Dashboards</strong> that visualize your nutritional and activity data to keep you informed.</li>
+      <li><strong>Progress Reports</strong> to help you monitor milestones and make timely adjustments.</li>
+      <li><strong>Health Insights</strong> like BMI, BMR, and daily calorie needs—calculated and visualized for better understanding.</li>
+    </ul>
+
+    <h2>Why Nutrisist?</h2>
+    <p>Most fitness apps offer one-size-fits-all solutions. Nutrisist is different. We prioritize <span class="highlight">personalization</span>, ensuring that every recommendation—from meals to calorie targets—is based on your actual data and evolving progress. Our system adapts as you do.</p>
+
+    <h2>Our Vision</h2>
+    <p>To become a leading digital nutrition assistant that not only supports but transforms the way people approach health and diet—<span class="highlight">one personalized step at a time</span>.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2024 Nutrisist. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
