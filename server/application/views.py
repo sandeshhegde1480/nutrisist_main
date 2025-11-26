@@ -16,8 +16,8 @@ import time
 from icecream import ic
 
 # Google OAuth constants
-GOOGLE_CLIENT_ID = "436488268296-kmpfs4ldtu81pnhon2f9n0jlemu29hmi.apps.googleusercontent.com"
-GOOGLE_CLIENT_SECRET = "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"
+GOOGLE_CLIENT_ID = ""
+GOOGLE_CLIENT_SECRET = ""
 REDIRECT_URI = "http://127.0.0.1:8000/google-fit/callback/"
 
 SCOPES = [
@@ -33,7 +33,7 @@ SCOPES = [
   "https://www.googleapis.com/auth/userinfo.profile",
 ];
 
-api_key = 'AIzaSyBDZLtIXyKKHPtdYv3a8uiI3CK6PRU8FzU'
+api_key = ''
 
 breakfast = pd.read_csv('H:\\proj\\server\\data\\breakfast.csv')
 lunch = pd.read_csv('H:\\proj\\server\\data\\lunch.csv')
